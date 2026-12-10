@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小論文格式檢查</title>
+  <meta name="description" content="全國高級中等學校小論文寫作比賽格式自我檢查：上傳 PDF 或 Word 檔，立即找出淘汰風險、格式扣分與修改方法。檔案只在瀏覽器中處理，不會上傳。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f8b'/%3E%3Cpath d='M9 7h10l5 5v13H9z' fill='%23fff'/%3E%3Cpath d='M12 17l3 3 6-6' stroke='%231f5f8b' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">全國高級中等學校小論文寫作比賽 · <span id="year-label">115</span> 學年度規定</p>
+      <h1>小論文格式檢查</h1>
+      <p class="lede">上傳論文，立即找出<strong>淘汰風險</strong>、<strong>格式扣分</strong>，以及每一項該怎麼改。</p>
+      <p class="privacy">🔒 檔案只在你的瀏覽器裡檢查，不會上傳到任何伺服器。</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" id="form-card" aria-labelledby="form-title">
+      <h2 id="form-title">1. 輸入資料並上傳</h2>
+      <form id="check-form" autocomplete="off">
+        <label class="field">
+          <span class="label">預計投稿篇名 <em>（用來比對頁首，請完整輸入含主副標題）</em></span>
+          <input type="text" id="title" placeholder="例：加價購方案對高中生手搖飲購買意願之研究－以某高中為例">
+        </label>
+        <div class="row">
+          <label class="field">
+            <span class="label">撰寫語言</span>
+            <select id="language">
+              <option value="auto">自動判斷</option>
+              <option value="zh">中文</option>
+              <option value="en">英文（英文寫作類）</option>
+            </select>
+          </label>
+          <label class="field grow">
+            <span class="label">組員姓名 <em>（選填，用逗號分隔；只用來檢查作品中有沒有出現姓名）</em></span>
+            <input type="text" id="names" placeholder="例：王小明, 李小華">
+          </label>
+        </div>
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          <span class="drop-icon" aria-hidden="true">📄</span>
+          <span class="drop-main">點這裡選擇檔案，或把檔案拖進來</span>
+          <span class="drop-sub">支援 PDF（正式投稿格式）與 Word .docx（撰寫中預檢）</span>
+          <span class="drop-file" id="file-name"></span>
+        </label>
+        <button type="submit" class="primary" id="run-btn" disabled>開始檢查</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="results" hidden></section>
+
+    <section class="card note" aria-labelledby="about-title">
+      <h2 id="about-title">這個工具檢查什麼？</h2>
+      <ul class="plain">
+        <li><b>淘汰項目</b>：封面、目錄頁、頁首、頁首篇名、六大架構與順序、頁數 4–10 頁、有效參考文獻 ≥ 3 篇、作者身分資料、檔案 ≤ 5MB。</li>
+        <li><b>格式扣分</b>（評分細項「符合主辦單位所訂格式」，滿分 5 分）：版面規定、引註與參考文獻格式、引用原文超過 50 字、段落標題寫錯（各扣 1 分）；內文與參考文獻對不起來（扣 4 分）。</li>
+        <li><b>不檢查</b>：研究內容的好壞（其他 14 個評分細項）、是否一稿多投、是否由 AI 生成。這些請交給老師評審。</li>
+      </ul>
+      <p class="muted">規則依據：實施計畫、格式說明暨評審要點、引註及參考文獻格式範例、評審常見問題 QA。檢查結果是學習輔助，<b>不是主辦單位的正式評審成績</b>；系統判讀可能有誤，標示「待確認」的項目請和老師一起確認。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">規則版本 <span id="rule-version"></span> · 檔案不會離開你的電腦 · 結果僅供參考</div>
+  </footer>
+</body>
+</html>
